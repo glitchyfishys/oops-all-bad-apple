@@ -1,0 +1,16 @@
+{
+  "manifest_version": 3,
+  "name": "Oops All Bad Apple!!",
+  "description": "Every image, GIF, and video is now bad apple!!",
+  "author": "Glitchyfishys",
+  "version": "1.0",
+  "icons": {
+    "256": "icon.png"
+  },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": [ "badapple.js" ]
+    }
+  ]
+}
