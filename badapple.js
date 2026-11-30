@@ -5,6 +5,17 @@ setInterval(() => {
                 v.src = "https://raw.githubusercontent.com/glitchyfishys/oops-all-bad-apple/main/bad_apple.gif";
             if (v.srcset != "") v.srcset = "";
         }
+        if (v.tagName == "SOURCE") {
+            if (v.parentElement.tagName == "PICTURE" || v.parentElement.tagName == "IMG") {
+                if (v.src != "https://raw.githubusercontent.com/glitchyfishys/oops-all-bad-apple/main/bad_apple.gif")
+                    v.src = "https://raw.githubusercontent.com/glitchyfishys/oops-all-bad-apple/main/bad_apple.gif";
+            } else if (v.parentElement.tagName == "VIDEO") {
+                if (v.src != "https://raw.githubusercontent.com/glitchyfishys/oops-all-bad-apple/main/bad_apple.mp4")
+                    v.src = "https://raw.githubusercontent.com/glitchyfishys/oops-all-bad-apple/main/bad_apple.mp4";
+            }
+
+            if (v.srcset != "") v.srcset = "";
+        }
         if (v.tagName == "VIDEO") {
             if (v.src != "https://raw.githubusercontent.com/glitchyfishys/oops-all-bad-apple/main/bad_apple.mp4")
                 v.src = "https://raw.githubusercontent.com/glitchyfishys/oops-all-bad-apple/main/bad_apple.mp4";
@@ -19,32 +30,7 @@ setInterval(() => {
 
 }, 2500);
 
-// Array.from(document.getElementsByTagName('*')).forEach(v => {
-//     if (v.tagName == "IMG") {
-//         v.muted = true;
-//         v.autoplay = true;
-//         v.preload = false;
-//         v.src = "https://raw.githubusercontent.com/glitchyfishys/oops-all-bad-apple/main/bad_apple.mp4";
-//         v.srcset = "https://raw.githubusercontent.com/glitchyfishys/oops-all-bad-apple/main/bad_apple.mp4";
-//         v.poster = "https://raw.githubusercontent.com/glitchyfishys/oops-all-bad-apple/main/bad_apple.mp4";
-//         v.outerHTML = v.outerHTML.replace("<img", "<video");
-//     }
-//     if (v.tagName == "VIDEO") {
-//         if (v.src != "https://raw.githubusercontent.com/glitchyfishys/oops-all-bad-apple/main/bad_apple.mp4")
-//             v.src = "https://raw.githubusercontent.com/glitchyfishys/oops-all-bad-apple/main/bad_apple.mp4";
-//         if (v.srcset != "https://raw.githubusercontent.com/glitchyfishys/oops-all-bad-apple/main/bad_apple.mp4")
-//             v.srcset = "https://raw.githubusercontent.com/glitchyfishys/oops-all-bad-apple/main/bad_apple.mp4";
-//         if (v.poster != "https://raw.githubusercontent.com/glitchyfishys/oops-all-bad-apple/main/bad_apple.mp4")
-//             v.poster = "https://raw.githubusercontent.com/glitchyfishys/oops-all-bad-apple/main/bad_apple.mp4";
-//
-//         if (v.autoplay) {
-//             v.play();
-//             v.autoplay = false;
-//         }
-//
-//     }
-//
-// })
+// gifs resync when they are reloaded or even one is
 
 // setInterval(() => {
 //     Array.from(document.getElementsByTagName('*')).forEach(v => {
